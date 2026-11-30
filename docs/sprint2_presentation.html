@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Спринт 2 — от итогов к рывку</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&family=PT+Sans+Narrow:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg0:#0b0e17; --bg1:#121729; --card:rgba(255,255,255,.05);
+    --line:rgba(255,255,255,.10);
+    --txt:#eef1f8; --mut:#9aa3b8;
+    --ac:#7c6cff; --ac2:#22d3ee; --ok:#4ade80; --warn:#fbbf24; --bad:#fb7185;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{height:100%;overflow:hidden;background:var(--bg0)}
+  body{font-family:'PT Sans','DejaVu Sans',Arial,sans-serif;color:var(--txt);
+       -webkit-font-smoothing:antialiased}
+  .bg{position:fixed;inset:0;z-index:0;
+      background:
+        radial-gradient(900px 600px at 85% -10%, rgba(124,108,255,.20), transparent 60%),
+        radial-gradient(800px 600px at -10% 110%, rgba(34,211,238,.14), transparent 60%),
+        linear-gradient(160deg,var(--bg0) 0%,var(--bg1) 100%);}
+  .slide{position:fixed;inset:0;z-index:1;display:none;align-items:center;justify-content:center;
+         padding:6vh 7vw 12vh;opacity:0;transform:translateX(4vw);
+         transition:opacity .45s ease,transform .45s ease;}
+  .slide.active{display:flex;opacity:1;transform:translateX(0)}
+  .slide.prev{transform:translateX(-4vw)}
+  .inner{width:min(1150px,100%)}
+  .kicker{font-family:'PT Sans Narrow';letter-spacing:.22em;text-transform:uppercase;
+          font-size:clamp(11px,1.1vw,14px);color:var(--ac2);margin-bottom:14px}
+  h1{font-family:'PT Sans Narrow';font-size:clamp(40px,6.2vw,84px);line-height:1.02;letter-spacing:.01em}
+  h2{font-family:'PT Sans Narrow';font-size:clamp(28px,3.8vw,52px);line-height:1.08;margin-bottom:22px}
+  .grad{background:linear-gradient(90deg,var(--ac) 0%,var(--ac2) 100%);
+        -webkit-background-clip:text;background-clip:text;color:transparent}
+  p.lead{font-size:clamp(16px,1.6vw,21px);color:var(--mut);line-height:1.55;max-width:60ch}
+  .row{display:flex;gap:22px;flex-wrap:wrap}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;
+        padding:20px 22px;flex:1 1 240px;backdrop-filter:blur(4px)}
+  .card h3{font-family:'PT Sans Narrow';font-size:clamp(18px,1.7vw,23px);margin-bottom:8px}
+  .card p{font-size:clamp(14px,1.25vw,17px);color:var(--mut);line-height:1.5}
+  .tag{display:inline-block;font-size:clamp(11px,1vw,13px);padding:4px 12px;border-radius:999px;
+       border:1px solid var(--line);color:var(--mut);margin-bottom:10px;letter-spacing:.06em}
+  ul.clean{list-style:none}
+  ul.clean li{position:relative;padding-left:30px;margin-bottom:14px;
+              font-size:clamp(15px,1.45vw,19px);line-height:1.45}
+  ul.clean li::before{content:"";position:absolute;left:0;top:.52em;width:12px;height:12px;
+              border-radius:4px;background:linear-gradient(135deg,var(--ac),var(--ac2))}
+  ul.clean li b{color:var(--txt)}
+  ul.clean li span{color:var(--mut)}
+  .steps{display:flex;gap:14px;flex-wrap:wrap;counter-reset:st}
+  .step{flex:1 1 150px;background:var(--card);border:1px solid var(--line);border-radius:16px;
+        padding:18px 16px;counter-increment:st}
+  .step::before{content:counter(st,decimal-leading-zero);font-family:'PT Sans Narrow';
+        font-size:clamp(20px,2vw,28px);color:var(--ac2);display:block;margin-bottom:8px}
+  .step b{display:block;font-family:'PT Sans Narrow';font-size:clamp(15px,1.4vw,19px);margin-bottom:6px}
+  .step span{font-size:clamp(12px,1.05vw,14.5px);color:var(--mut);line-height:1.4;display:block}
+  .quote{border-left:3px solid var(--ac);padding:6px 0 6px 22px;margin-top:26px;
+         font-size:clamp(15px,1.5vw,20px);color:var(--mut);font-style:italic;max-width:70ch}
+  .quote b{color:var(--txt);font-style:normal}
+  .flow{display:flex;align-items:stretch;gap:10px;flex-wrap:wrap;margin-top:8px}
+  .flow .node{flex:1 1 130px;background:var(--card);border:1px solid var(--line);border-radius:14px;
+      padding:16px 14px;text-align:center;position:relative}
+  .flow .node b{display:block;font-family:'PT Sans Narrow';font-size:clamp(14px,1.3vw,18px);margin-bottom:4px}
+  .flow .node span{font-size:clamp(11px,.95vw,13px);color:var(--mut)}
+  .flow .node.hl{border-color:var(--ac);box-shadow:0 0 0 1px var(--ac) inset, 0 0 30px rgba(124,108,255,.18)}
+  .meter{height:10px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden;margin:8px 0 4px}
+  .meter i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--ac),var(--ac2))}
+  .mlabel{display:flex;justify-content:space-between;font-size:clamp(12px,1.05vw,14px);color:var(--mut);margin-bottom:14px}
+  .mlabel b{color:var(--txt)}
+  /* Шапка и навигация */
+  .topbar{position:fixed;top:0;left:0;right:0;height:5px;z-index:5;background:rgba(255,255,255,.07)}
+  .topbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ac),var(--ac2));transition:width .35s ease}
+  .brand{position:fixed;top:18px;left:26px;z-index:5;font-family:'PT Sans Narrow';font-size:14px;
+         letter-spacing:.18em;color:var(--mut);text-transform:uppercase}
+  .num{position:fixed;top:16px;right:26px;z-index:5;font-family:'PT Sans Narrow';
+       font-size:14px;letter-spacing:.15em;color:var(--mut)}
+  .dots{position:fixed;bottom:22px;left:0;right:0;z-index:5;display:flex;justify-content:center;gap:10px}
+  .dots button{width:9px;height:9px;border-radius:50%;border:none;cursor:pointer;
+       background:rgba(255,255,255,.22);transition:all .25s}
+  .dots button.on{background:linear-gradient(90deg,var(--ac),var(--ac2));transform:scale(1.35)}
+  .hint{position:fixed;bottom:22px;right:26px;z-index:5;font-size:12px;color:var(--mut);letter-spacing:.05em}
+  /* Появление элементов */
+  .slide.active .fx{opacity:0;transform:translateY(16px);animation:up .55s ease forwards}
+  .slide.active .fx:nth-child(1){animation-delay:.05s}
+  .slide.active .fx:nth-child(2){animation-delay:.15s}
+  .slide.active .fx:nth-child(3){animation-delay:.25s}
+  .slide.active .fx:nth-child(4){animation-delay:.35s}
+  .slide.active .fx:nth-child(5){animation-delay:.45s}
+  .slide.active .fx:nth-child(6){animation-delay:.55s}
+  @keyframes up{to{opacity:1;transform:translateY(0)}}
+  @media (max-width:720px){ .slide{padding:5vh 6vw 13vh} .hint{display:none} }
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<div class="topbar"><i id="bar"></i></div>
+<div class="brand">Agile · Спринт 2</div>
+<div class="num" id="num"></div>
+
+<!-- 1. Титул -->
+<section class="slide"><div class="inner">
+  <div class="kicker fx">Agile · Scrum · Kanban</div>
+  <h1 class="fx">Спринт 1 закрыт.<br><span class="grad">Спринт 2 — начинаем осознанно.</span></h1>
+  <p class="lead fx" style="margin-top:24px">Универсальный разбор перехода между спринтами: что закрепить по итогам первого, как провести ретроспективу и ревью, как не утащить «хвосты» и заложить ритм на второй круг.</p>
+  <div class="quote fx">Спринт — это не «два недели поработали», а <b>цикл с гарантированными точками обучения</b>. Переход между спринтами — самая важная его часть.</div>
+</div></section>
+
+<!-- 2. Цикл -->
+<section class="slide"><div class="inner">
+  <div class="kicker fx">Ритм</div>
+  <h2 class="fx">Как устроен переход: <span class="grad">пять шагов одного стыка</span></h2>
+  <div class="fx">
+    <div class="flow">
+      <div class="node hl"><b>Ретроспектива</b><span>чему научились</span></div>
+      <div class="node"><b>Review</b><span>что показали людям</span></div>
+      <div class="node"><b>Рефайнмент</b><span>проверили бэклог</span></div>
+      <div class="node hl"><b>Планирование</b><span>цель и объём</span></div>
+      <div class="node"><b>Старт</b><span>первый день спринта</span></div>
+    </div>
+  </div>
+  <p class="lead fx" style="margin-top:26px">Порядок важен: сначала разбираем опыт (ретро), потом показываем результат (review), и только после этого заглядываем в будущее. Планирование «с порога», без ретро, — это планирование вслепую.</p>
+</div></section>
+
+<!-- 3. Закрепляем -->
+<section class="slide"><div class="inner">
+  <div class="kicker fx">Закрепление · Спринт 1</div>
+  <h2 class="fx">Что мы <span class="grad">обязаны унести с собой</span> из первого спринта</h2>
+  <ul class="clean fx">
+    <li><b>Методика — конструктор, а не догма.</b> <span>Скрам и канбан — набор инструментов: мы собираем из них то, что работает для нашей команды, и пересобираем по итогам каждого спринта.</span></li>
+    <li><b>Договорённости важнее процессов.</b> <span>Значение имеют не буквы фреймворка, а явные договорённости команды: что такое «готово», как звали на дейли, кто за что отвечает.</span></li>
+    <li><b>Доска — просто инструмент.</b> <span>Она помогает видеть поток, а не заменяет разговоры. Бумажные стикеры и электронные карточки равноправны, если поток честный.</span></li>
+    <li><b>Обратный закон Паркинсона.</b> <span>Работа растягивается на весь отведённый срок — поэтому объём спринта берём по фактической скорости, с запасом, а не по амбициям.</span></li>
+  </ul>
+</div></section>
+
+<!-- 4. Ретро -->
+<section class="slide"><div class="inner">
+  <div class="kicker fx">Шаг 1 · Ретроспектива</div>
+  <h2 class="fx">Ретро: <span class="grad">три вопроса и один-два эксперимента</span></h2>
+  <div class="row">
+    <div class="card fx"><span class="tag" style="color:var(--ok);border-color:rgba(74,222,128,.4)">Что сработало</span>
+      <p>Что помогло пройти спринт? Какие договорённости стоит зафиксировать и превратить в привычку — а не пересобирать заново каждый раз?</p></div>
+    <div class="card fx"><span class="tag" style="color:var(--warn);border-color:rgba(251,191,36,.4)">Что мешало</span>
+      <p>Где мы буксовали: unclear-задачи, задержки с проверкой, перегруз на людях? Ищем причины процесса, а не виноватых.</p></div>
+    <div class="card fx"><span class="tag" style="color:var(--ac2);border-color:rgba(34,211,238,.4)">Что меняем</span>
+      <p>Выбираем 1–2 конкретных эксперимента на следующий спринт. Десять изменений — это ноль изменений: ни за одним не проследим.</p></div>
+  </div>
+  <div class="quote fx">Ретро, на котором «всё нормально», — это ретро, где <b>не задали правильные вопросы</b>. Проблемы всегда есть — вопрос лишь в том, где их искать.</div>
+</div></section>
+
+<!-- 5. Review -->
+<section class="slide"><div class="inner">
+  <div class="kicker fx">Шаг 2 · Sprint Review</div>
+  <h2 class="fx">Ревью — это <span class="grad">демонстрация, а не отчёт</span></h2>
+  <ul class="clean fx">
+    <li><b>Показываем работающее.</b> <span>Демо результата вживую, а не презентация о том, что «в целом всё идёт по плану».</span></li>
+    <li><b>Обратная связь идёт сразу в бэклог.</b> <span>Замечания со стороны заказчика не исчезают: либо становятся задачами спринта 2, либо попадают в бэклог продукта.</span></li>
+    <li><b>«Готово» — значит проверено.</b> <span>Если задачу нельзя показать в действии — она не готова, как бы горячо мы в неё ни верили.</span></li>
+  </ul>
+  <div class="quote fx">Хорошее ревью отвечает на один вопрос: <b>«приблизились ли мы к цели продукта?»</b> — и ни на один другой.</div>
+</div></section>
+
+<!-- 6. Рефайнмент -->
+<section class="slide"><div class="inner">
+  <div class="kicker fx">Шаг 3 · Рефайнмент</div>
+  <h2 class="fx">Бэклог перед планированием: <span class="grad">мелко, понятно, оценено</span></h2>
+  <ul class="clean fx">
+    <li><b>Маленький размер.</b> <span>Задача должна помещаться в один день работы. Огромные «эпик-задачи» в спринте — это планы, а не задачи.</span></li>
+    <li><b>Понятные критерии приёмки.</b> <span>«Сделать фильтр» — не задача. «Фильтр по статусу и дате: при выборе сбрасывает сортировку» — задача.</span></li>
+    <li><b>Оценка договорённостями, а не в спорах.</b> <span>Оценка — способ проверить общее понимание задачи. Если оценки расходятся — задача непонята, и это важнее самих цифр.</span></li>
+  </ul>
+  <div class="quote fx">Рефайнмент — это <b>не «прочесывание бэклога», а выявление неясностей</b> до того, как они превратятся в недоумение посреди спринта.</div>
+</div></section>
+
+<!-- 7. Планирование -->
+<section class="slide"><div class="inner">
+  <div class="kicker fx">Шаг 4 · Планирование спринта 2</div>
+  <h2 class="fx">План на второй круг: <span class="grad">цель, объём, скорость</span></h2>
+  <div class="row">
+    <div class="card fx"><h3>Цель спринта</h3><p>Одно предложение, которое все понимают одинаково: «зачем мы это делаем». Если цель не формулируется одним предложением — спринт ещё не продуман.</p></div>
+    <div class="card fx"><h3>Объём по скорости</h3><p>Первый спринт дал нам фактическую скорость (velocity). Берем её, а не пожелание «на этот раз успеем вдвое больше».</p></div>
+    <div class="card fx"><h3>Запас на неизвестность</h3><p>Планируем на 70–80% доступной емкости: непредвиденное в спринте случается всегда, и лучше резерва, чем хвостов.</p></div>
+  </div>
+  <div class="fx" style="margin-top:26px">
+    <div class="mlabel"><span>Объём, который реально обязались сделать</span><b>70–80% от ёмкости</b></div>
+    <div class="meter"><i style="width:76%"></i></div>
+  </div>
+</div></section>
+
+<!-- 8. Хвосты -->
+<section class="slide"><div class="inner">
+  <div class="kicker fx">Переход · Хвосты</div>
+  <h2 class="fx">Незавершённые задачи: <span class="grad">перенос — это сигнал</span></h2>
+  <ul class="clean fx">
+    <li><b>Возвращаем на доску, а не «дорисовываем по памяти».</b> <span>Хвосты честно живут в спринте 2 — со свежей оценкой и критериями приёмки.</span></li>
+    <li><b>Перенос задачи — повод разобраться.</b> <span>Не провал, а данные: задача была слишком крупной, плохо описанной или заблокированной. Ответ — в ретро, а не в порицании.</span></li>
+    <li><b>Не тащим «почти готовое» молча.</b> <span>Задача, которая 90% готова три спринта подряд, — это не 90% прогресса, а скрытый риск.</span></li>
+  </ul>
+  <div class="quote fx">Правило перехода: <b>в новом спринте нет невидимых задач</b>. Всё, что делаем, видно на доске.</div>
+</div></section>
+
+<!-- 9. Доска -->
+<section class="slide"><div class="inner">
+  <div class="kicker fx">Инструмент · Канбан</div>
+  <h2 class="fx">Доска спринта 2: <span class="grad">колонки и WIP-лимиты</span></h2>
+  <div class="row">
+    <div class="card fx"><h3>Колонки = реальный процесс</h3><p>Доска повторяет то, как работа движется на самом деле: «в работе», «проверка», «ревью». Колонки «под фреймворк», которые никто не двигает, — декорация.</p></div>
+    <div class="card fx"><h3>WIP-лимит на колонку</h3><p>Лимит «не больше N задач в работе» — главный рычаг скорости: чем меньше задач тянут одновременно, тем быстрее каждая доходит до конца.</p></div>
+    <div class="card fx"><h3>Двигаем карточку, а не статус</h3><p>Карточка переходит между колонками только по факту. Обновлять доску — значит честно отражать реальность, даже если она некрасивая.</p></div>
+  </div>
+</div></section>
+
+<!-- 10. Метрики -->
+<section class="slide"><div class="inner">
+  <div class="kicker fx">Измерения</div>
+  <h2 class="fx">Метрики — <span class="grad">зеркало, а не кнут</span></h2>
+  <ul class="clean fx">
+    <li><b>Скорость (velocity).</b> <span>Инструмент планирования объёма спринта. Не сравниваем людей и команды между собой — сравниваем команду с ней же вчерашней.</span></li>
+    <li><b>Диаграмма сгорания (burndown).</b> <span>Её ценность — раннее предупреждение: если линия не падает к середине спринта, разговор нужен сейчас, а не в день дедлайна.</span></li>
+    <li><b>Цикл времени (cycle time).</b> <span>Сколько задача висит от взятия в работу до «готово». Растёт — значит, где-то в процессе скопилась очередь, и её видно на доске.</span></li>
+  </ul>
+  <div class="quote fx">Метрика полезна, пока отвечает на вопрос «<b>что нам поправить в процессе?</b>». Как только её начинают использовать для оценки людей — она начинает врать.</div>
+</div></section>
+
+<!-- 11. Роли -->
+<section class="slide"><div class="inner">
+  <div class="kicker fx">Люди · Договорённости</div>
+  <h2 class="fx">Роли — это <span class="grad">области ответственности, а не должности</span></h2>
+  <div class="row">
+    <div class="card fx"><h3>Владелец продукта</h3><p>Отвечает на вопрос «что делаем и почему». Держит бэклог упорядоченным и доступным для вопросов в любой момент спринта.</p></div>
+    <div class="card fx"><h3>Команда</h3><p>Отвечает на вопрос «как делаем». Сама оценивает объём, сама двигает работу по доске, сама поднимает блокеры.</p></div>
+    <div class="card fx"><h3>Скрам-мастер</h3><p>Не начальник и не диспетчер, а тот, кто убирает помехи и следит, чтобы ретро и дейли не превращались в формальность.</p></div>
+  </div>
+  <div class="quote fx">В спринте 2 главное закрепить: <b>проблемы говорят вслух на дейли, а не хранят до ретро</b>. Дейли — 15 минут, «что делаю, что мешает».</div>
+</div></section>
+
+<!-- 12. Первая неделя -->
+<section class="slide"><div class="inner">
+  <div class="kicker fx">Практика · Спринт 2</div>
+  <h2 class="fx">Первая неделя спринта 2: <span class="grad">четыре конкретных шага</span></h2>
+  <div class="steps fx">
+    <div class="step"><b>День 1: цель и план</b><span>Проводим планирование с целью одним предложением и объёмом по фактической скорости.</span></div>
+    <div class="step"><b>День 1–2: хвосты на доску</b><span>Переносим незавершённое с новыми оценками, обновляем колонки и WIP-лимиты.</span></div>
+    <div class="step"><b>Дейли ≤ 15 минут</b><span>Каждый день, у доски: что делаю, что мешает. Проблемы — вслух, блокеры — сразу видимы.</span></div>
+    <div class="step"><b>Эксперимент ретро</b><span>Внедряем 1–2 изменения, договорённые на прошлой ретроспективе, — и помним, что проверим их через две недели.</span></div>
+  </div>
+</div></section>
+
+<!-- 13. Итог -->
+<section class="slide"><div class="inner">
+  <div class="kicker fx">Итог</div>
+  <h2 class="fx">Формула перехода: <span class="grad">Итоги → Уроки → Цель → Объём → Ритм</span></h2>
+  <div class="fx">
+    <div class="flow">
+      <div class="node"><b>Итоги</b><span>что показали ревью и ретро</span></div>
+      <div class="node"><b>Уроки</b><span>1–2 эксперимента, не больше</span></div>
+      <div class="node"><b>Цель</b><span>одним предложением</span></div>
+      <div class="node"><b>Объём</b><span>по скорости, с запасом</span></div>
+      <div class="node"><b>Ритм</b><span>дейли, доска, честные статусы</span></div>
+    </div>
+  </div>
+  <p class="lead fx" style="margin-top:26px">Второй спринт отличается от первого не составом ритуалов, а тем, что теперь у команды есть данные о себе: реальная скорость, реальные узкие места, реальные договорённости. Улучшать процесс можно только опираясь на них.</p>
+</div></section>
+
+<!-- 14. Финал -->
+<section class="slide"><div class="inner" style="text-align:center">
+  <div class="kicker fx">Обсуждение</div>
+  <h1 class="fx">Вопросы?</h1>
+  <p class="lead fx" style="margin:24px auto 0;text-align:center">Спринт 2 начнётся с ретроспективы первого — и это лучший способ сделать второй спринт лучше первого.</p>
+</div></section>
+
+<div class="dots" id="dots"></div>
+<div class="hint">← → · колесо · свайп</div>
+
+<script>
+(function(){
+  var slides=[].slice.call(document.querySelectorAll('.slide'));
+  var dots=document.getElementById('dots'), bar=document.getElementById('bar'), num=document.getElementById('num');
+  var cur=0, wheelLock=false, tx0=null, ty0=null;
+  slides.forEach(function(_,i){
+    var b=document.createElement('button');
+    b.setAttribute('aria-label','Слайд '+(i+1));
+    b.onclick=function(){go(i)};
+    dots.appendChild(b);
+  });
+  function render(){
+    slides.forEach(function(s,i){
+      s.classList.toggle('active', i===cur);
+      s.classList.toggle('prev', i<cur);
+    });
+    [].forEach.call(dots.children,function(d,i){d.classList.toggle('on',i===cur)});
+    bar.style.width=((cur+1)/slides.length*100)+'%';
+    num.textContent=(cur+1)+' / '+slides.length;
+  }
+  function go(n){
+    cur=Math.max(0,Math.min(slides.length-1,n));
+    render();
+  }
+  document.addEventListener('keydown',function(e){
+    if(['ArrowRight','PageDown',' '].indexOf(e.key)>=0){e.preventDefault();go(cur+1)}
+    else if(['ArrowLeft','PageUp'].indexOf(e.key)>=0){e.preventDefault();go(cur-1)}
+    else if(e.key==='Home'){e.preventDefault();go(0)}
+    else if(e.key==='End'){e.preventDefault();go(slides.length-1)}
+  });
+  document.addEventListener('wheel',function(e){
+    if(wheelLock)return; wheelLock=true;
+    setTimeout(function(){wheelLock=false},450);
+    if(e.deltaY>0)go(cur+1); else if(e.deltaY<0)go(cur-1);
+  },{passive:true});
+  document.addEventListener('touchstart',function(e){tx0=e.touches[0].clientX;ty0=e.touches[0].clientY},{passive:true});
+  document.addEventListener('touchend',function(e){
+    if(tx0===null)return;
+    var dx=e.changedTouches[0].clientX-tx0, dy=e.changedTouches[0].clientY-ty0;
+    if(Math.abs(dx)>50 && Math.abs(dx)>Math.abs(dy)){ dx<0?go(cur+1):go(cur-1) }
+    tx0=ty0=null;
+  },{passive:true});
+  render();
+})();
+</script>
+</body>
+</html>
