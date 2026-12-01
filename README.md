@@ -91,12 +91,26 @@
 
 ## 💼 Проекты команды
 
+### Группа РПО - 2
+
 | Проект | Репозиторий | Стек / тема |
 |---|---|---|
 | **WK 2.0** | [![WK 2.0](https://img.shields.io/badge/GitHub-project4k-181717?logo=github&logoColor=white)](https://github.com/yarasoftes/project4k) | — |
 | **ScrumDrop** | [![ScrumDrop](https://img.shields.io/badge/GitHub-ScrumDrop-181717?logo=github&logoColor=white)](https://github.com/TopCollegeTCF/ScrumDrop) | — |
 | **FamilyCaze** | [![FamilyCaze](https://img.shields.io/badge/GitHub-FamilyCaze-181717?logo=github&logoColor=white)](https://github.com/Gor0o0/FamilyCaze) | — |
 | **Grande Course** | [![Grande Course](https://img.shields.io/badge/GitHub-The__Coolest__Race__Ever__Created-181717?logo=github&logoColor=white)](https://github.com/Tigrib35/The_Coolest_Race_Ever_Created) | — |
+
+---
+
+### Группа РПО - 1
+
+| Проект | Репозиторий | Стек / тема |
+|---|---|---|
+| ** название ** | [![название](https://img.shields.io/badge/GitHub-репо-181717?logo=github&logoColor=white)](ссылка) | — |
+| ** название ** | [![название](https://img.shields.io/badge/GitHub-репо-181717?logo=github&logoColor=white)](ссылка) | — |
+| ** название ** | [![название](https://img.shields.io/badge/GitHub-репо-181717?logo=github&logoColor=white)](ссылка) | — |
+| ** название ** | [![название](https://img.shields.io/badge/GitHub-репо-181717?logo=github&logoColor=white)](ссылка) | — |
+| ** название ** | [![название](https://img.shields.io/badge/GitHub-репо-181717?logo=github&logoColor=white)](ссылка) | — |
 
 ---
 
