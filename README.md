@@ -107,7 +107,7 @@
 | Проект | Репозиторий | Стек / тема |
 |---|---|---|
 | **ScrumProject** | [![ScrumProject](https://img.shields.io/badge/GitHub-ScrumProject-181717?logo=github&logoColor=white)](https://github.com/FfffFFFFfffFFFFFFFfoo/ScrumProject) | — |
-| ** название ** | [![название](https://img.shields.io/badge/GitHub-репо-181717?logo=github&logoColor=white)](ссылка) | — |
+| **Dress_Girl** | [![Dress_Girl](https://img.shields.io/badge/GitHub-репо-181717?logo=github&logoColor=white)]([ссылка](https://github.com/xenimini/Dress_Girl)) | — |
 | ** название ** | [![название](https://img.shields.io/badge/GitHub-репо-181717?logo=github&logoColor=white)](ссылка) | — |
 | ** название ** | [![название](https://img.shields.io/badge/GitHub-репо-181717?logo=github&logoColor=white)](ссылка) | — |
 | ** название ** | [![название](https://img.shields.io/badge/GitHub-репо-181717?logo=github&logoColor=white)](ссылка) | — |
