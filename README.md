@@ -129,7 +129,7 @@
 
 ## 🚀 Спринт 3 — Финальный: стабилизация и подготовка релиза
 
-### <img src="https://github.com/TopCollegeTCF/SCRUM-Project/blob/main/.github/banner-10.svg" alt="Спринт 3 · Урок 10 — Задачи на Спринт 3" width="100%"/>
+### <img src="https://github.com/TopCollegeTCF/SCRUM-Project/blob/main/.github/banner-11.svg" alt="Спринт 3 · Урок 10 — Задачи на Спринт 3" width="100%"/>
 
 > ### Спринт 3 · Урок 10 · `Стабилизация` `Финальный прототип` `Тестирование`
 >
@@ -148,7 +148,7 @@
 
 ---
 
-### <img src="https://github.com/TopCollegeTCF/SCRUM-Project/blob/main/.github/banner-11.svg" alt="Спринт 3 · Урок 11 — Финальная версия проекта" width="100%"/>
+### <img src="https://github.com/TopCollegeTCF/SCRUM-Project/blob/main/.github/banner-12.svg" alt="Спринт 3 · Урок 11 — Финальная версия проекта" width="100%"/>
 
 > ### Спринт 3 · Урок 11 · `Финальная версия` `Документация` `Видео`
 >
@@ -168,7 +168,7 @@
 
 ---
 
-### <img src="https://github.com/TopCollegeTCF/SCRUM-Project/blob/main/.github/banner-12.svg" alt="Спринт 3 · Урок 12 — Идея глобального проекта" width="100%"/>
+### <img src="https://github.com/TopCollegeTCF/SCRUM-Project/blob/main/.github/banner-13.svg" alt="Спринт 3 · Урок 12 — Идея глобального проекта" width="100%"/>
 
 > ### Спринт 3 · Урок 12 · `Глобальный проект` `Схема разработки` `Стек`
 >
