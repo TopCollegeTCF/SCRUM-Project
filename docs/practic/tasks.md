@@ -40,7 +40,7 @@
 | 17 |---| Калькулятор ИМТ | `bmi(weight, height)` | `category(bmi)` | height 0 |
 | 18 | quickstown | Конвертер валют | `to_rub(amount, rate)` | `from_rub(amount, rate)` | rate 0 |
 | 19 |---| Загрузчик словаря | `load_pairs(text)` | `lookup(d, key)` | повторяющийся ключ |
-| 20 |---| Парсер Markdown-заголовков | `heading_level(line)` | `toc(lines)` | строка без # |
+| 20 |HoMaX https://github.com/nictomist1-arch| Парсер Markdown-заголовков | `heading_level(line)` | `toc(lines)` | строка без # |
 | 21 |[Ковалёв М](https://github.com/stupiqplonde)| Калькулятор процентов | `percent(part, whole)` | `of(x, pct)` | whole = 0 |
 | 22 |---| Конвертер массы | `kg_to_lb(kg)` | `lb_to_kg(lb)` | 0 и отрицательное |
 | 23 |---| Загрузчик оценок | `parse_grades(text)` | `top(grades, k)` | k больше списка |
