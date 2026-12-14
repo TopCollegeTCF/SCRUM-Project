@@ -26,7 +26,7 @@
 | 03 |---| Загрузчик курса валют | `fetch_rate(text)` | `parse_amount(s)` | пустая строка в ответе |
 | 04 |---| Парсер CSV-строки | `split_csv(line)` | `field(parts, idx)` | idx за пределами колонок |
 | 05 |---| Калькулятор среднего балла | `avg(vals)` | `count_nonempty(lines)` | пустой файл |
-| 06 |---| Конвертер длины | `m_to_cm(m)` | `cm_to_m(cm)` | 0 и отрицательное |
+| 06 |SOVANCHIK| Конвертер длины | `m_to_cm(m)` | `cm_to_m(cm)` | 0 и отрицательное |
 | 07 |---| Загрузчик списка задач | `load_tasks(text)` | `mark_done(tasks, i)` | i вне списка |
 | 08 |---| Парсер лога | `parse_level(line)` | `count_by_level(lines, l)` | строка без уровня |
 | 09 |---| Калькулятор НДС | `vat(net, rate)` | `gross(net, rate)` | rate 0 |
