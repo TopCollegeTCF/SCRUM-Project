@@ -29,7 +29,7 @@
 | 06 |SOVANCHIK| Конвертер длины | `m_to_cm(m)` | `cm_to_m(cm)` | 0 и отрицательное |
 | 07 |---| Загрузчик списка задач | `load_tasks(text)` | `mark_done(tasks, i)` | i вне списка |
 | 08 |---| Парсер лога | `parse_level(line)` | `count_by_level(lines, l)` | строка без уровня |
-| 09 |---| Калькулятор НДС | `vat(net, rate)` | `gross(net, rate)` | rate 0 |
+| 09 |Gor0o0| Калькулятор НДС | `vat(net, rate)` | `gross(net, rate)` | rate 0 |
 | 10 |---| Конвертер времени | `h_to_min(h)` | `min_to_h(m)` | дробные часы 1.5 |
 | 11 |---| Загрузчик конфига | `read_kv(text)` | `get(cfg, key)` | отсутствующий ключ |
 | 12 |---| Парсер даты | `parse_iso(s)` | `day_of_week(y,m,d)` | битая дата 2026-13-45 |
