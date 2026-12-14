@@ -34,7 +34,7 @@
 | 11 |---| Загрузчик конфига | `read_kv(text)` | `get(cfg, key)` | отсутствующий ключ |
 | 12 |---| Парсер даты | `parse_iso(s)` | `day_of_week(y,m,d)` | битая дата 2026-13-45 |
 | 13 |---| Калькулятор чаевых | `tip(bill, pct)` | `split(bill, n)` | n = 0 гостей |
-| 14 |---| Конвертер скорости | `kmh_to_ms(v)` | `ms_to_kmh(v)` | отрицательная скорость |
+| 14 |DozFire-College| Конвертер скорости | `kmh_to_ms(v)` | `ms_to_kmh(v)` | отрицательная скорость |
 | 15 |---| Загрузчик RSS-заголовков | `extract_title(line)` | `first_n(titles, n)` | n больше списка |
 | 16 |---| Парсер телефонного номера | `digits(s)` | `format_phone(d)` | буква в номере |
 | 17 |---| Калькулятор ИМТ | `bmi(weight, height)` | `category(bmi)` | height 0 |
