@@ -38,7 +38,7 @@
 | 15 |---| Загрузчик RSS-заголовков | `extract_title(line)` | `first_n(titles, n)` | n больше списка |
 | 16 |---| Парсер телефонного номера | `digits(s)` | `format_phone(d)` | буква в номере |
 | 17 |---| Калькулятор ИМТ | `bmi(weight, height)` | `category(bmi)` | height 0 |
-| 18 |---| Конвертер валют | `to_rub(amount, rate)` | `from_rub(amount, rate)` | rate 0 |
+| 18 | quickstown | Конвертер валют | `to_rub(amount, rate)` | `from_rub(amount, rate)` | rate 0 |
 | 19 |---| Загрузчик словаря | `load_pairs(text)` | `lookup(d, key)` | повторяющийся ключ |
 | 20 |---| Парсер Markdown-заголовков | `heading_level(line)` | `toc(lines)` | строка без # |
 | 21 |---| Калькулятор процентов | `percent(part, whole)` | `of(x, pct)` | whole = 0 |
