@@ -49,6 +49,6 @@
 | 26 |---| Конвертер энергии | `kwh_to_j(kwh)` | `j_to_kwh(j)` | дробный ввод |
 | 27 |---| Загрузчик плейлиста | `parse_track(line)` | `total_len(tracks)` | битая строка без : |
 | 28 |---| Парсер строки с разделителем | `split_any(s, delims)` | `nth(s, delims, i)` | пустая строка |
-| 29 |---| Калькулятор зарплаты | `net(gross, tax)` | `gross_from_net(net, tax)` | tax 0 или 100 |
+| 29 |[Xenimini](https://github.com/xenimini)| Калькулятор зарплаты | `net(gross, tax)` | `gross_from_net(net, tax)` | tax 0 или 100 |
 | 30 |---| Конвертер цены за кг | `per_kg(price, grams)` | `per_100g(price, grams)` | grams = 0 |
 
